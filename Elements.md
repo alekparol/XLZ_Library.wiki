@@ -1,3 +1,5 @@
+# bpt
+
 /* This class intended use is to model structure of the <bpt></bpt> elements of the source/target node. bpt as we can read from Xliff documentation stands for "begin paired tag" and is coupled with ept. 
  *
  * Documentation Description:
@@ -60,6 +62,8 @@
  * 
  *
  */
+
+# ept
 
 /* This class intended use is to model structure of the <ept></ept> elements of the source/target node. ept as we can read from Xliff documentation stands for "end paired tag" and is coupled with bpt. 
  *
