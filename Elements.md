@@ -1,8 +1,12 @@
-On this page, we will focus on specific group of Xliff elements. Those elements are nodes denoted by:
+# Introduction
+
+On this page, we will focus on specific group of Xliff elements. Those elements are Xliff nodes denoted by:
 * `<bpt>`
 * `<ept>`
 * `<it>`
 * `<ph>`
+
+
 
  Lets look on the general `<trans-unit>` node structure.      
 
