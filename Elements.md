@@ -1,3 +1,45 @@
+   +---- <trans-unit>*
+
+             |     |
+
+             |     +---- <source>1 & <target>?
+
+             |     |     |
+
+             |     |     +---- <bpt>* or <ept>* or <ph>* or <it>*
+
+             |     |     |     |
+
+             |     |     |     +---- <sub>*
+
+             |     |     |           |
+
+             |     |     |           +---- <bpt>* or <ept>* or <ph>* or <it>*
+
+             |     |     |           |
+
+             |     |     |           +---- <g>* or <mrk>*
+
+             |     |     |           |
+
+             |     |     |           +---- <x/>* or <bx/>* or <ex/>*
+
+             |     |     |
+
+             |     |     +---- <g>* or <mrk>*
+
+             |     |     |     |
+
+             |     |     |     +---- <bpt>* or <ept>* or <ph>* or <it>*
+
+             |     |     |     |
+
+             |     |     |     +---- <g>* or <mrk>*
+
+             |     |     |     |
+
+             |     |     |     +---- <x/>* or <bx/>* or <ex/>*
+
 # bpt
 
  This class intended use is to model structure of the <bpt></bpt> elements of the source/target node. bpt as we can read from Xliff documentation stands for "begin paired tag" and is coupled with ept. 
