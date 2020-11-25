@@ -87,10 +87,23 @@ Knowing the structure of the elements we are concerned with, we will describe ex
 ## Begin Paired Tag
 
 **Bpt** class was created to model a structure of the <bpt></bpt> elements. bpt as we can read from Xliff [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm) stands for "begin paired tag" and is coupled with corresponding ept element. More information from documentation:
+
 > "The <bpt> element is used to delimit the beginning of a paired sequence of native codes. Each <bpt> has a corresponding <ept> element within the segment."
 
+Thus, <bpt></bpt> nodes are delimiting sequence of native code which is contained in the file converted to XLZ. For example source file is in the XML format and the segment for translation is:
 
-  
+`<p><strong>Provide training to 25 million farmers on soil health, nutrient and water stewardship, and productivity best practices by 2030.</strong></p>`
+
+The **native code** here has few layers:
+* `<p><strong>`
+1. `<p>`
+2. `<strong>`
+* `</strong></p>`
+1. `</strong>`
+2. `</p>`
+
+<bpt id="1">&lt;p&gt;</bpt>
+
   Notes:
   From the Xliff version 1.1. above <bpt><ept> nodes are paired by "rid" attribute, which is used in version 1.0. but this is not required.
  
