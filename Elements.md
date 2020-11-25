@@ -1,9 +1,7 @@
 On this page, we will focus on specific group of elements. Lets look on the general <trans-unit> structure.      
 
 
-
-
-   <trans-unit>*
+        <trans-unit>*
 
              |     |
 
