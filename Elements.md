@@ -25,7 +25,7 @@ Lets look on the general `<trans-unit>` node structure from Xliff 1.0 [documenta
 
              |     |
 
-             |     +---- <source>1 & <target>?
+             |     +---- <source> & <target>
 
              |     |     |
 
@@ -66,6 +66,10 @@ Lets look on the general `<trans-unit>` node structure from Xliff 1.0 [documenta
              |     |     |
 
              |     |     +---- <x/>* or <bx/>* or <ex/>*
+
+
+As we can see `<bpt>`, `<ept>`, `<it>` and `<ph>` elements are child nodes for `<source>` or `<target>` nodes or can be child elements of `<sub>`, `<g>` or `<mrk>`. We will not discuss those additional possibilities as in XLZ files mostly only first case matters. 
+
 # bpt
 
  This class intended use is to model structure of the <bpt></bpt> elements of the source/target node. bpt as we can read from Xliff documentation stands for "begin paired tag" and is coupled with ept. 
