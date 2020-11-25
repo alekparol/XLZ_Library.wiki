@@ -1,11 +1,16 @@
-On this page, we will focus on specific group of elements. Lets look on the general <trans-unit> structure.      
+On this page, we will focus on specific group of Xliff elements. Those elements are nodes denoted by:
+* bpt
+* ept
+* it
+* ph
 
+ Lets look on the general trans-unit node structure.      
 
-        <trans-unit>*
+       <trans-unit>*
 
              |     |
 
-             |     +---- <source> & <target>?
+             |     +---- <source>1 & <target>?
 
              |     |     |
 
@@ -46,7 +51,6 @@ On this page, we will focus on specific group of elements. Lets look on the gene
              |     |     |
 
              |     |     +---- <x/>* or <bx/>* or <ex/>*
-
 # bpt
 
  This class intended use is to model structure of the <bpt></bpt> elements of the source/target node. bpt as we can read from Xliff documentation stands for "begin paired tag" and is coupled with ept. 
