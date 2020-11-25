@@ -68,7 +68,19 @@ Lets look on the general `<trans-unit>` node structure from Xliff 1.0 [documenta
              |     |     +---- <x/>* or <bx/>* or <ex/>*
 
 
-As we can see `<bpt>`, `<ept>`, `<it>` and `<ph>` elements are child nodes for `<source>` or `<target>` nodes or can be child elements of `<sub>`, `<g>` or `<mrk>`. We will not discuss those additional possibilities as in XLZ files mostly only first case matters. 
+As we can see `<bpt>`, `<ept>`, `<it>` and `<ph>` elements are child nodes for `<source>` or `<target>` nodes or can be child elements of `<sub>`, `<g>` or `<mrk>`. We will not discuss those additional possibilities as in XLZ files mostly only first case matters. So we are taking into account much simpler Xliff file structure, as displayed below.
+
+        <trans-unit>*
+
+             |     |
+
+             |     +---- <source> & <target>
+
+             |     |     |
+
+             |     |     +---- <bpt>* or <ept>* or <ph>* or <it>*
+
+
 
 # bpt
 
