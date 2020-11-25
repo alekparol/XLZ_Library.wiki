@@ -40,6 +40,10 @@
 
              |     |     |     +---- <x/>* or <bx/>* or <ex/>*
 
+             |     |     |
+
+             |     |     +---- <x/>* or <bx/>* or <ex/>*
+
 # bpt
 
  This class intended use is to model structure of the <bpt></bpt> elements of the source/target node. bpt as we can read from Xliff documentation stands for "begin paired tag" and is coupled with ept. 
