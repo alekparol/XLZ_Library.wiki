@@ -95,12 +95,13 @@ Thus, <bpt></bpt> nodes are delimiting sequence of native code which is containe
 `<p><strong>Provide training to 25 million farmers on soil health, nutrient and water stewardship, and productivity best practices by 2030.</strong></p>`
 
 The **native code** here has few layers:
-1. `<p><strong>`
-1.1. `<p>`
-1.2. `<strong>`
-2. `</strong></p>`
-2.1. `</strong>`
-2.2. `</p>`
+* `<p><strong>`
+1. `<p>`
+2. `<strong>`
+* `</strong></p>`
+1.  `</strong>`
+2.  `</p>`
+
 
 By using `<bpt>` nodes we can delimit all **native code** occurances on the lowest level and moreover provides a way to connect beginning of each **native code** occurance with its closure using corresponding `<ept>` tag. But this will described later. For now lets focus on the abstracted `<bpt>` elements. Each `<bpt>` element represents beginning of each sequence of **native code**. Therefore `<p>` is represented in XLZ file by:
 
