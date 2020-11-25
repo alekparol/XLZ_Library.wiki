@@ -1,14 +1,15 @@
 # Introduction
 
 On this page, we will focus on specific group of Xliff elements. Those elements are Xliff nodes denoted by:
+
 * `<bpt>`
 * `<ept>`
 * `<it>`
 * `<ph>`
 
+Those elements were introduced by Xliff 1.0 standard and are in usage up to this day. So up to the newest Xliff version which is Xliff 2.1. Those tags have very important functionality for the translation process. This functionality will be described on this very page as those elements are also a part of the XLZ standard. 
 
-
- Lets look on the general `<trans-unit>` node structure.      
+Lets look on the general `<trans-unit>` node structure from Xliff 1.0 [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm)     
 
        <trans-unit>*
 
