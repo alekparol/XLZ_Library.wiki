@@ -87,9 +87,8 @@ Knowing the structure of the elements we are concerned with, we will describe ex
 ## Begin Paired Tag
 
 **Bpt** class was created to model a structure of the <bpt></bpt> elements. bpt as we can read from Xliff [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm) stands for "begin paired tag" and is coupled with corresponding ept element. More information from documentation:
+> "The <bpt> element is used to delimit the beginning of a paired sequence of native codes. Each <bpt> has a corresponding <ept> element within the segment."
 
-"The <bpt> element is used to delimit the beginning of a paired sequence of native codes. Each <bpt> has a corresponding <ept> element within the segment."
-***
 
   
   Notes:
