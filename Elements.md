@@ -1,4 +1,4 @@
-   +---- <trans-unit>*
+        <trans-unit>*
 
              |     |
 
