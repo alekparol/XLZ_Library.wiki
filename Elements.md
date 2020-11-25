@@ -84,7 +84,7 @@ As we can see `<bpt>`, `<ept>`, `<it>` and `<ph>` elements are child nodes for `
 Knowing the structure of the elements we are concerned with, we will describe extensively they properties, usage in XLZ files and our implementation in this very project.
 
 
-# bpt
+## Begin Paired Tag
 
  This class intended use is to model structure of the <bpt></bpt> elements of the source/target node. bpt as we can read from Xliff documentation stands for "begin paired tag" and is coupled with ept. 
  
