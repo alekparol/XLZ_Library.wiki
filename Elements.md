@@ -1,3 +1,18 @@
+# Preliminary Definitions
+
+Machine code: This is the most well-defined one. It is code that uses the byte-code instructions which your processor (the physical piece of metal that does the actual work) understands and executes directly. 
+  All other code must be translated or transformed into machine code before your machine can execute it.
+  
+  Native code: This term is sometimes used in places where machine code (see above) is meant. However, it is also sometimes used to mean unmanaged code (see below).
+  
+  Unmanaged code and managed code: Unmanaged code refers to code written in a programming language such as C or C++, which is compiled directly into machine code.
+  It contrasts with managed code, which is written in C#, VB.NET, Java, or similar, and executed in a virtual environment (such as .NET or the JavaVM) which kind of “simulates” a processor in software.
+  The main difference is that managed code “manages” the resources (mostly the memory allocation) for you by employing garbage collection and by keeping references to objects opaque. 
+  Unmanaged code is the kind of code that requires you to manually allocate and de-allocate memory, sometimes causing memory leaks (when you forget to de-allocate) and sometimes segmentation faults (when you de-allocate too soon).
+  Unmanaged also usually implies there are no run-time checks for common errors such as null-pointer dereferencing or array bounds overflow.
+  
+  This definition is taken from https://stackoverflow.com/questions/3434202/what-is-the-difference-between-native-code-machine-code-and-assembly-code. If you find more suitable, please change it. 
+
 # Introduction
 
 On this page, we will focus on specific group of Xliff elements. Those elements are Xliff nodes denoted by:
@@ -79,22 +94,8 @@ Lets look on the general `<trans-unit>` node structure from Xliff 1.0 [documenta
                 Default value is empty string whereas value should be string name not specified by the standard as it is tool specific. 
       2.4.) crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
                 Default value is null whereas value should be numerical. 
-  3.) Content which should be native code. 
-  
-  Definition:
-  
-  Machine code: This is the most well-defined one. It is code that uses the byte-code instructions which your processor (the physical piece of metal that does the actual work) understands and executes directly. 
-  All other code must be translated or transformed into machine code before your machine can execute it.
-  
-  Native code: This term is sometimes used in places where machine code (see above) is meant. However, it is also sometimes used to mean unmanaged code (see below).
-  
-  Unmanaged code and managed code: Unmanaged code refers to code written in a programming language such as C or C++, which is compiled directly into machine code.
-  It contrasts with managed code, which is written in C#, VB.NET, Java, or similar, and executed in a virtual environment (such as .NET or the JavaVM) which kind of “simulates” a processor in software.
-  The main difference is that managed code “manages” the resources (mostly the memory allocation) for you by employing garbage collection and by keeping references to objects opaque. 
-  Unmanaged code is the kind of code that requires you to manually allocate and de-allocate memory, sometimes causing memory leaks (when you forget to de-allocate) and sometimes segmentation faults (when you de-allocate too soon).
-  Unmanaged also usually implies there are no run-time checks for common errors such as null-pointer dereferencing or array bounds overflow.
-  
-  This definition is taken from https://stackoverflow.com/questions/3434202/what-is-the-difference-between-native-code-machine-code-and-assembly-code. If you find more suitable, please change it. 
+  3.) Content which should be native code.
+ 
   
   Class for modelling should contain:
   1.) XmlNode xmlBptNode field to store <bpt> XmlNode with its XmlAttributes;
@@ -145,21 +146,6 @@ Lets look on the general `<trans-unit>` node structure from Xliff 1.0 [documenta
      2.4.) crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
                 Default value is null whereas value should be numerical. 
   3.) Content which should be native code. 
-  
-  Definition:
-  
-  Machine code: This is the most well-defined one. It is code that uses the byte-code instructions which your processor (the physical piece of metal that does the actual work) understands and executes directly. 
-  All other code must be translated or transformed into machine code before your machine can execute it.
-  
-  Native code: This term is sometimes used in places where machine code (see above) is meant. However, it is also sometimes used to mean unmanaged code (see below).
-  
-  Unmanaged code and managed code: Unmanaged code refers to code written in a programming language such as C or C++, which is compiled directly into machine code.
-  It contrasts with managed code, which is written in C#, VB.NET, Java, or similar, and executed in a virtual environment (such as .NET or the JavaVM) which kind of “simulates” a processor in software.
-  The main difference is that managed code “manages” the resources (mostly the memory allocation) for you by employing garbage collection and by keeping references to objects opaque. 
-  Unmanaged code is the kind of code that requires you to manually allocate and de-allocate memory, sometimes causing memory leaks (when you forget to de-allocate) and sometimes segmentation faults (when you de-allocate too soon).
-  Unmanaged also usually implies there are no run-time checks for common errors such as null-pointer dereferencing or array bounds overflow.
-  
-  This definition is taken from https://stackoverflow.com/questions/3434202/what-is-the-difference-between-native-code-machine-code-and-assembly-code. If you find more suitable, please change it. 
   
   Class for modelling should contain:
   1.) XmlNode xmlEptNode field to store <ept> XmlNode with its XmlAttributes;
@@ -212,22 +198,7 @@ Lets look on the general `<trans-unit>` node structure from Xliff 1.0 [documenta
                 Default value is empty string whereas value should be string name not specified by the standard as it is tool specific. 
      2.4.) crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
                 Default value is null whereas value should be numerical. 
-  3.) Content which should be native code or zero or more <sub> elements.  
-  
-  Definition:
-  
-  Machine code: This is the most well-defined one. It is code that uses the byte-code instructions which your processor (the physical piece of metal that does the actual work) understands and executes directly. 
-  All other code must be translated or transformed into machine code before your machine can execute it.
-  
-  Native code: This term is sometimes used in places where machine code (see above) is meant. However, it is also sometimes used to mean unmanaged code (see below).
-  
-  Unmanaged code and managed code: Unmanaged code refers to code written in a programming language such as C or C++, which is compiled directly into machine code.
-  It contrasts with managed code, which is written in C#, VB.NET, Java, or similar, and executed in a virtual environment (such as .NET or the JavaVM) which kind of “simulates” a processor in software.
-  The main difference is that managed code “manages” the resources (mostly the memory allocation) for you by employing garbage collection and by keeping references to objects opaque. 
-  Unmanaged code is the kind of code that requires you to manually allocate and de-allocate memory, sometimes causing memory leaks (when you forget to de-allocate) and sometimes segmentation faults (when you de-allocate too soon).
-  Unmanaged also usually implies there are no run-time checks for common errors such as null-pointer dereferencing or array bounds overflow.
-  
-  This definition is taken from https://stackoverflow.com/questions/3434202/what-is-the-difference-between-native-code-machine-code-and-assembly-code. If you find more suitable, please change it. 
+  3.) Content which should be native code or zero or more <sub> elements.   
   
   Class for modelling should contain:
   1.) XmlNode xmlItNode field to store <it> XmlNode with its XmlAttributes;
@@ -281,21 +252,6 @@ Lets look on the general `<trans-unit>` node structure from Xliff 1.0 [documenta
                 The equiv-text attribute is also useful for ensuring consistent round trip conversion between native resource formats and XLIFF content, for example the resource string "F&ile" converts to the following XLIFF: "F<x id='1' ctype='x-akey' equiv-text=''/>ile" to preserve the underlying translatable content.
                 There is no default value for this argument whereas values should be alphanumerical. 
   3.) Content which should be native code or zero or more <sub> elements.  
-  
-  Definphion:
-  
-  Machine code: This is the most well-defined one. Ph is code that uses the byte-code instructions which your processor (the physical piece of metal that does the actual work) understands and executes directly. 
-  All other code must be translated or transformed into machine code before your machine can execute ph.
-  
-  Native code: This term is sometimes used in places where machine code (see above) is meant. However, ph is also sometimes used to mean unmanaged code (see below).
-  
-  Unmanaged code and managed code: Unmanaged code refers to code written in a programming language such as C or C++, which is compiled directly into machine code.
-  It contrasts with managed code, which is written in C#, VB.NET, Java, or similar, and executed in a virtual environment (such as .NET or the JavaVM) which kind of “simulates” a processor in software.
-  The main difference is that managed code “manages” the resources (mostly the memory allocation) for you by employing garbage collection and by keeping references to objects opaque. 
-  Unmanaged code is the kind of code that requires you to manually allocate and de-allocate memory, sometimes causing memory leaks (when you forget to de-allocate) and sometimes segmentation faults (when you de-allocate too soon).
-  Unmanaged also usually implies there are no run-time checks for common errors such as null-pointer dereferencing or array bounds overflow.
-  
-  This definition is taken from https://stackoverflow.com/questions/3434202/what-is-the-difference-between-native-code-machine-code-and-assembly-code. If you find more suitable, please change it. 
   
   Class for modelling should contain:
   1.) XmlNode xmlPhNode field to store <ph> XmlNode with XmlAttributes;
