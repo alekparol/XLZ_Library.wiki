@@ -95,14 +95,16 @@ Thus, <bpt></bpt> nodes are delimiting sequence of native code which is containe
 `<p><strong>Provide training to 25 million farmers on soil health, nutrient and water stewardship, and productivity best practices by 2030.</strong></p>`
 
 The **native code** here has few layers:
-* `<p><strong>`
-1. `<p>`
-2. `<strong>`
-* `</strong></p>`
-1. `</strong>`
-2. `</p>`
+1. `<p><strong>`
+1.1. `<p>`
+1.2. `<strong>`
+2. `</strong></p>`
+2.1. `</strong>`
+2.2. `</p>`
 
-<bpt id="1">&lt;p&gt;</bpt>
+By using `<bpt>` nodes we can delimit all **native code** occurances on the lowest level and moreover provides a way to connect beginning of each **native code** occurance with its closure using corresponding `<ept>` tag. But this will described later. For now lets focus on the abstracted `<bpt>` elements. Each `<bpt>` element represents beginning of each sequence of **native code**. Therefore `<p>` is represented in XLZ file by:
+
+`<bpt id="1">&lt;p&gt;</bpt>`
 
   Notes:
   From the Xliff version 1.1. above <bpt><ept> nodes are paired by "rid" attribute, which is used in version 1.0. but this is not required.
