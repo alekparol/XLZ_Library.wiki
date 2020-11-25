@@ -81,6 +81,8 @@ As we can see `<bpt>`, `<ept>`, `<it>` and `<ph>` elements are child nodes for `
              |     |     +---- <bpt>* or <ept>* or <ph>* or <it>*
 
 
+Knowing the structure of the elements we are concerned with, we will describe extensively they properties, usage in XLZ files and our implementation in this very project.
+
 
 # bpt
 
