@@ -1,8 +1,13 @@
-        <trans-unit>*
+On this page, we will focus on specific group of elements. Lets look on the general <trans-unit> structure.      
+
+
+
+
+   <trans-unit>*
 
              |     |
 
-             |     +---- <source>1 & <target>?
+             |     +---- <source> & <target>?
 
              |     |     |
 
