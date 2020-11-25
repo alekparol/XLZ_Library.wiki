@@ -1,10 +1,10 @@
 On this page, we will focus on specific group of Xliff elements. Those elements are nodes denoted by:
-* `bpt`
+* `<bpt>`
 * `ept`
 * `it`
 * `ph`
 
- Lets look on the general `trans-unit` node structure.      
+ Lets look on the general `<trans-unit>` node structure.      
 
        <trans-unit>*
 
