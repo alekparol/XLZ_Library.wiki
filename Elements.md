@@ -124,17 +124,15 @@ By using `<bpt>` nodes we can delimit all **native code** occurances on the lowe
 
 According to the [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm), `<bpt>` element can contain below listed attributes:
 
-1. Required Attributes:
+Required Attributes:
 * id;
-2. Optional Attributes:
+Optional Attributes:
 * rid;
 * ctype;
 * ts;
 * crc;
 
-Moreover, `<bpt>` delimits a sequence of **native code** or `<sub>` elements.
- 
-Having this said, our class for modelling `<bpt>` element is structured analogously to meets listed conditions.
+Moreover, `<bpt>` delimits a sequence of **native code** or `<sub>` elements. Having this said, our class for modelling `<bpt>` element is structured analogously to meets listed conditions.
 
 Fields:
 * `XmlNode xmlBptNode`to store <bpt> XmlNode with its XmlAttributes;
