@@ -101,11 +101,11 @@ Knowing the structure of the elements we are concerned with, we will describe ex
 
 ## Begin Paired Tag
 
-**Bpt** class was created to model a structure of the <bpt></bpt> elements. bpt as we can read from Xliff [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm) stands for "begin paired tag" and is coupled with corresponding ept element. More information from documentation:
+**Bpt** class was created to model a structure of the `<bpt></bpt>` elements. It, as we can read from Xliff [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm) stands for "begin paired tag" and is coupled with corresponding `<ept>` element. More information from documentation:
 
 > "The <bpt> element is used to delimit the beginning of a paired sequence of native codes. Each <bpt> has a corresponding <ept> element within the segment."
 
-Thus, <bpt></bpt> nodes are delimiting sequence of native code which is contained in the file converted to XLZ. For example source file is in the XML format and the segment for translation is:
+Thus, `<bpt></bpt>` nodes are delimiting sequence of native code which is contained in the file converted to XLZ. For example source file is in the XML format and the segment for translation is:
 
 `<p><strong>Provide training to 25 million farmers on soil health, nutrient and water stewardship, and productivity best practices by 2030.</strong></p>`
 
@@ -125,25 +125,90 @@ By using `<bpt>` nodes we can delimit all **native code** occurances on the lowe
 According to the [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm), `<bpt>` element can contain below listed attributes:
 
 Required Attributes:
-* id;
+* `id`;
+
 Optional Attributes:
-* rid;
-* ctype;
-* ts;
-* crc;
+* `rid`;
+* `ctype`;
+* `ts`;
+* `crc`;
 
 Moreover, `<bpt>` delimits a sequence of **native code** or `<sub>` elements. Having this said, our class for modelling `<bpt>` element is structured analogously to meets listed conditions.
 
 Fields:
-* `XmlNode xmlBptNode`to store <bpt> XmlNode with its XmlAttributes;
-* `XmlAttributeCollection xmlBptAttributeCollection`to store the collection of attributes of the xmlBprNode;
-* `string bptId`to store string value of the id; [id value should be always integer in the case of bpt tags]
-* `string bptContent`to store native code contained between <bpt><\bpt> tags. [Or <sub> elements which we will not model at the time]
+* `XmlNode xmlBptNode` to store `<bpt>` `XmlNode` with its `XmlAttributes`;
+* `XmlAttributeCollection xmlBptAttributeCollection` to store the collection of attributes of the `xmlBptNode`;
+* `string bptId` to store string value of the `id` attribute; 
+* `string bptContent` to store native code contained between `<bpt><\bpt>` tags.
    
 Properties:
-* `XmlNode GetXmlNode` to return the xmlBptNode;
-* `int GetId` to return string value of the "id" attribute;
-* `string GetContent` to return string value of the content contained between <bpt></bpt> tags.
+* `XmlNode GetXmlNode` to return the `xmlBptNode`;
+* `int GetId` to return integer value of the "id" attribute;
+* `string GetContent` to return string value of the content contained between `<bpt></bpt>` tags.
+
+Methods:
+* `int GetAttributesCount()` to return integer value that indicates the number of attributes contained in the `XmlNode`. Returns -1 if the list of `XmlAttributes` is null;
+* `int IsAttributeContained(string attributeName)` to return integer value that indicates whether attribute of a `attributeName` is contained in the `XmnlAttribute` list or not. Returns 1 if is, 0 if not and -1 if `XmlAttributeList` is empty or null; 
+* `XmlAttribute GetXmlAttribute(string attributeName)` to return `XmlAttribute` value for the given `attributeName`. If there is no attribute of that name in the `XmlAttributeList` (or the list is empty) method returns null; 
+* `string GetXmlAttributeValue(string attributeName)` to return string value of the attribute of the given name. This method works in a same way as `GetXmlAttribute(string attributeName)` but returns empty string if there is no attribute of a given name;
+* `XmlAttribute GetRidAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "rid"`;
+* `XmlAttribute GetCtypeAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "ctype"`;
+* `XmlAttribute GetTsAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "ts"`;
+* `XmlAttribute GetCrcAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "crc"`.
+
+
+Constructors:
+* Empty constructor to set all fields to null;
+* Constructor to which `XmlNode` is passed with `<bpt>` node. 
+ 		
+  Class for modeling should not permit to:
+  
+# End Paired Tag
+
+**Ept** class was created to model a structure of the `<ept></ept>` elements. `<ept>` nodes, as we can read from Xliff [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm) stands for "end paired tag" and is coupled with corresponding `<bpt>` element. More information from documentation:
+
+> "The <ept> element is used to delimit the end of a paired sequence of native codes. Each <ept> has a corresponding <bpt> element within the segment." 
+
+Thus, `<ept></ept>`, as `<bpt></bpt>` nodes, are delimiting sequence of native code which is contained in the file converted to XLZ. For example source file is in the XML format and the segment for translation is:
+
+`<p><strong>Provide training to 25 million farmers on soil health, nutrient and water stewardship, and productivity best practices by 2030.</strong></p>`
+
+The **native code** here has few layers:
+* `<p><strong>`
+1. `<p>`
+2. `<strong>`
+* `</strong></p>`
+1.  `</strong>`
+2.  `</p>`
+
+
+By using `<ept>` nodes we can delimit all **native code** ending occurances on the lowest level and moreover provides a way to connect beginning of each **native code** ending sequence with its beginning using corresponding `<bpt>` tag. Each `<ept>` element represents ending of each sequence of **native code**. Therefore `</strong>` is represented in XLZ file by:
+
+`<ept id="2">&lt;/strong&gt;</ept>`
+ 
+According to the [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm), `<ept>` element can contain below listed attributes:
+
+Required Attributes:
+* `id`;
+
+Optional Attributes:
+* `rid`;
+* `ctype`;
+* `ts`;
+* `crc`;
+
+Moreover, `<ept>` delimits a sequence of **native code** or `<sub>` elements. Having this said, our class for modelling `<ept>` element is structured analogously to meets listed conditions.
+
+Fields:
+* `XmlNode xmlEptNode` to store <ept> XmlNode with its XmlAttributes;
+* `XmlAttributeCollection xmlEptAttributeCollection` to store the collection of attributes of the xmlEptNode;
+* `string eptId` to store string value of the id;
+* `string eptContent` to store native code contained between <ept><\ept> tags.
+   
+Properties:
+* `XmlNode GetXmlNode` to return the `xmlEptNode`;
+* `int GetId` to return integer value of the `id` attribute;
+* `string GetContent` to return string value of the content contained between `<ept></ept>` tags.
 
 Methods:
 * `int GetAttributesCount()` to return `int` value that indicates the number of attributes contained in the `XmlNode`. Returns -1 if the list of `XmlAttributes` is null;
@@ -153,66 +218,14 @@ Methods:
 * `XmlAttribute GetRidAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "rid"`;
 * `XmlAttribute GetCtypeAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "ctype"`;
 * `XmlAttribute GetTsAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "ts"`;
-* `XmlAttribute GetCrcAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "crc"`;
+* `XmlAttribute GetCrcAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "crc"`.
 
 
 Constructors:
 * Empty constructor to set all fields to null;
 * Constructor to which XmlNode is passed with bpt node. 
- 		
-  Class for modeling should not permit to:
-  
-# ept
 
- This class intended use is to model structure of the <ept></ept> elements of the source/target node. ept as we can read from Xliff documentation stands for "end paired tag" and is coupled with bpt. 
- 
-  Documentation Description:
-  The <ept> element is used to delimit the end of a paired sequence of native codes. Each <ept> has a corresponding <bpt> element within the segment. 
-  
-  Notes:
-  From the Xliff version 1.1. above <bpt><ept> nodes are paired by "rid" attribute, which is used in version 1.0. but this is not required.
- 
-  What is the typical for ept node structure in Xlf file? 
-  1.) Required Attributes:
-     1.1.) id - The id attribute is used in many elements, usually as a unique reference to the original corresponding format for the given element.
-                Default value is empty string whereas value should be alpha numeric without spaces. 
-  2.) Optional Attributes:
-     2.1.) rid - Reference identifier - The rid attribute is used to link different elements that are related. For example, a reference to its definition, or paragraphs belonging to the same group, etc.
-                Default value is empty string whereas value should be alpha numeric without spaces. 
-     2.2.) ctype - Content Type - The type attribute specifies the content and the type of resource or style of the data of a given element. For example, to define if it is a label, or a menu item in the case of resource-type data, or the style in the case of document-related data.
-                Default value is empty string whereas value should be string name for the attribute like: bold (bold or strong text), font (text with font size, font face, color changes etc. ), italic (italicized text), link (hypertext), underlined (underlined text).
-     2.3.) ts - Tool-specific data - The ts attribute allows you to include short data understood by a specific toolset. 
-                Default value is empty string whereas value should be string name not specified by the standard as it is tool specific. 
-     2.4.) crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
-                Default value is null whereas value should be numerical. 
-  3.) Content which should be native code. 
-  
-  Class for modelling should contain:
-  1.) XmlNode xmlEptNode field to store <ept> XmlNode with its XmlAttributes;
-  2.) XmlAttributeCollection xmlEptAttributeCollection field to store the collection of attributes of the xmlEptNode;
-  3.) String epId field to store string value of the id; [id value should be always integer in the case of ept tags]
-  4.) String eptcontent field to store native code contained between <ept><\ept> tags. [Or <sub> elements which we will not model at the time]
-  
-  Class for modelling should permit to:
-  1.) Use Properties:
-       1.1.) GetXmlNode to return the xmlEptNode;
-       1.2.) GetId to return string value of the "id" attribute;
-       1.3.) GetContent to return string value of the content contained between <ept></ept> tags.
-  2.) Use Methods:
-       2.1.) GetAttributesCount() to return the int value that indicates the number of attributes contained in ept XmlNode. Returns -1 if the list of XmlAttributes is null. 
-       2.2.) IsAttributeContained(string attributeName) to return the int value that indicates whether attirbute of a attributeName is contained in the XmnlAttribute list or not. Returns 1 if is, 0 if not and -1 if XmlAttributeList is empty or null. 
-       2.3.) GetXmlAttribute(string attributeName) to return XmlAttribute value for the given attributeName. If there is no attribute of that name in the XmlAttributeList (or the list is empty) method returns null. 
-       2.4.) GetXmlAttributeValue(string attributeName) to return string value of the attribute of the given name. This method works in a same way as GetXmlAttribute(string attributeName) but returns empty string if there is no attribute of a given name.
-  3.) Use Constructors:
-       1.1.) Empty constructor to set all fields to null;
-       1.2.) Constructor to which XmlNode is passed with ept node. 
- 		
-  Class for modeling should not permit to:
-  
- 
- /
-
-# it
+# Isolated Tag
 
  This class intended use is to model structure of the <it></it> elements of the source/target node. it as we can read from Xliff documentation stands for "isolated tag". 
  
@@ -317,4 +330,5 @@ Constructors:
   
 Notes:
 1. From the Xliff version 1.1. above <bpt><ept> nodes are paired by "rid" attribute, which is used in version 1.0. but this is not required.
+[id value should be always integer in the case of bpt tags]
 
