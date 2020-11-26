@@ -158,7 +158,7 @@ Methods:
 
 
 Constructors:
-* Empty constructor to set all fields to null;
+* Empty constructor to set all fields to `null`;
 * Constructor to which `XmlNode` is passed with `<bpt>` node. 
  		
   Class for modeling should not permit to:
@@ -222,12 +222,23 @@ Methods:
 
 
 Constructors:
-* Empty constructor to set all fields to null;
-* Constructor to which XmlNode is passed with bpt node. 
+* Empty constructor to set all fields to `null`;
+* Constructor to which `XmlNode` is passed with `<ept>` node. 
 
 # Isolated Tag
 
- This class intended use is to model structure of the <it></it> elements of the source/target node. it as we can read from Xliff documentation stands for "isolated tag". 
+**It** class was created to model a structure of the `<it></it>` elements. This name, as we can read from Xliff [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm) stands for "isolated tag". More information from documentation:
+
+> "The <it> element is used to delimit a beginning/ending sequence of native codes that does not have its corresponding ending/beginning within the segment."
+
+Thus, `<it></it>` as `<bpt></bpt>` or `<ept></ept>` nodes, are delimiting sequence of native code which is contained in the file converted to XLZ. But what differs isolated tag, in theory, is the fact there is no corresponding beginning/ending. For example source file is in the XML format and the segment for translation is:
+
+`<p>We’re committed to enriching the lives of those who produce. Nous avons établi des objectifs visant à améliorer les moyens de subsistance et les opérations des agriculteurs, tout en conservant les ressources et en préservant les terres. Our 10-year commitments will provide tools and training to increase yield stability, optimize inputs, and improve climate resilience.</p>`
+
+The **native code** here has two layers:
+* `<p>`
+* `</p>`
+
  
   Documentation Description:
   The <it> element is used to delimit a beginning/ending sequence of native codes that does not have its corresponding ending/beginning within the segment.
@@ -331,4 +342,4 @@ Constructors:
 Notes:
 1. From the Xliff version 1.1. above <bpt><ept> nodes are paired by "rid" attribute, which is used in version 1.0. but this is not required.
 [id value should be always integer in the case of bpt tags]
-
+2. `<it></it>` nodes have corresponding beginning/ending in XLZ files.
