@@ -244,9 +244,23 @@ As the first sentence is isolated segment if we assume a proper segmentation, th
 
 `<p>We’re committed to enriching the lives of those who produce.`
 
-And as `<p>` does not have a corresponding closure within the scope of the segment, nor in the first preceeding/following segment, it should be represented as isolated tag. Therefore in the content.xlf file this looks like below:
+If used parser contains a rule to lock tags like `<p>`, this element is represented by `<bpt></bpt>`node. In other case this tag is displayed by default as a text for translation. If we choose to lock it after conversion to XLZ, it can be done with TiLT. Therefore there are two possibile cases:
+
+1. `<p>` is delimetered by `<bpt></bpt>` tags;
+2. `<p>` is a plain text for translation. 
+
+If we use TiLT then in the first case, even if we don't chose to lock `<p>` once again, it will be automatically locked by TiLT as isolated tag because within one segment there is no closure of this tag. Therefore It will look like below:
 
 `<it id="2" pos="open" tilt:origid="1">&lt;p&gt;</it>We’re committed to enriching the lives of those who produce.`
+
+If we use TiLT in the second case, the result will be the same if we choose to lock all tags or `<p>` tags.
+
+In the situation when the previous stated segment would be:
+
+`<p>We’re committed to enriching the lives of those who produce </p>. 
+
+In the first case `<bpt></bpt>` would not be changed into `<it></it>` as there is a closure of the tag within the same segment. 
+In the second case: [To check].
 
 According to the [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm), `<it>` element can contain below listed attributes:
 
@@ -260,7 +274,7 @@ Optional Attributes:
 * `ts`;
 * `crc`;
 
-Moreover, `<tt>` delimits a sequence of **native code** or `<sub>` elements. Having this said, our class for modelling `<it>` element is structured analogously to meets listed conditions.
+Moreover, `<it>` delimits a sequence of **native code** or `<sub>` elements. Having this said, our class for modelling `<it>` element is structured analogously to meets listed conditions.
 
 Fields:
 * `XmlNode xmlItNode` to store `<it>` `XmlNode` with its `XmlAttributes`;
@@ -269,10 +283,10 @@ Fields:
 * `string itContent` to store native code contained between `<it><\it>` tags.
    
 Properties:
-* `XmlNode GetXmlNode` to return the `xmlEptNode`;
+* `XmlNode GetXmlNode` to return the `xmlItNode`;
 * `int GetId` to return integer value of the `id` attribute;
 * `string GetPos` to return string value of the `pos` attribute;
-* `string GetContent` to return string value of the content contained between `<ept></ept>` tags.
+* `string GetContent` to return string value of the content contained between `<it></it>` tags.
 
 Methods:
 * `int GetAttributesCount()` to return `int` value that indicates the number of attributes contained in the `XmlNode`. Returns -1 if the list of `XmlAttributes` is null;
