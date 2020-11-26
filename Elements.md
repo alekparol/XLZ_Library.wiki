@@ -20,6 +20,9 @@ Attributes: [The Whole list of Attributes used in XLZ files and those supported 
                 Default value is empty string whereas value should be string name not specified by the standard as it is tool specific. 
 5. crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
 
+Libraries used:
+System.Xml;
+
 # Introduction
 
 On this page, we will focus on specific group of Xliff elements. Those elements are Xliff nodes denoted by:
@@ -145,13 +148,19 @@ Properties:
 * `string GetContent` to return string value of the content contained between <bpt></bpt> tags.
 
 Methods:
-       2.1.) GetAttributesCount() to return the int value that indicates the number of attributes contained in bpt XmlNode. Returns -1 if the list of XmlAttributes is null. 
-       2.2.) IsAttributeContained(string attributeName) to return the int value that indicates whether attirbute of a attributeName is contained in the XmnlAttribute list or not. Returns 1 if is, 0 if not and -1 if XmlAttributeList is empty or null. 
-       2.3.) GetXmlAttribute(string attributeName) to return XmlAttribute value for the given attributeName. If there is no attribute of that name in the XmlAttributeList (or the list is empty) method returns null. 
-       2.4.) GetXmlAttributeValue(string attributeName) to return string value of the attribute of the given name. This method works in a same way as GetXmlAttribute(string attributeName) but returns empty string if there is no attribute of a given name.
-  3.) Use Constructors:
-       1.1.) Empty constructor to set all fields to null;
-       1.2.) Constructor to which XmlNode is passed with bpt node. 
+* `int GetAttributesCount()` to return `int` value that indicates the number of attributes contained in the `XmlNode`. Returns -1 if the list of `XmlAttributes` is null;
+* `int IsAttributeContained(string attributeName)` to return `int` value that indicates whether attribute of a `attributeName` is contained in the `XmnlAttribute` list or not. Returns 1 if is, 0 if not and -1 if `XmlAttributeList` is empty or null; 
+* `XmlAttribute GetXmlAttribute(string attributeName)` to return `XmlAttribute` value for the given `attributeName`. If there is no attribute of that name in the `XmlAttributeList` (or the list is empty) method returns null; 
+* `string GetXmlAttributeValue(string attributeName)` to return string value of the attribute of the given name. This method works in a same way as `GetXmlAttribute(string attributeName)` but returns empty string if there is no attribute of a given name;
+* `XmlAttribute GetRidAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "rid"`;
+* `XmlAttribute GetCtypeAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "ctype"`;
+* `XmlAttribute GetTsAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "ts"`;
+* `XmlAttribute GetCrcAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "crc"`;
+
+
+Constructors:
+* Empty constructor to set all fields to null;
+* Constructor to which XmlNode is passed with bpt node. 
  		
   Class for modeling should not permit to:
   
