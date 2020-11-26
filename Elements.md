@@ -20,6 +20,8 @@ Attributes: [The Whole list of Attributes used in XLZ files and those supported 
                 Default value is empty string whereas value should be string name not specified by the standard as it is tool specific. 
 5. crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
 6. pos - The beginning or end of an isolated tag. There is no default value for this attribute. It should have only two possible values - "open" or "close" as a reference of opening or closing of given isolated tag.
+7. assoc - Association - of a <ph> with the text prior or after. Default value is null whereas value should be alphanumerical.
+8. equiv-text - Indicates the equivalent text to substitute in place of an inline tag. It is useful for inserting whitespace or other content in place of markup to facilitate consistent word counting. The equiv-text attribute is also useful for ensuring consistent round trip conversion between native resource formats and XLIFF content, for example the resource string "F&ile" converts to the following XLIFF: "F<x id='1' ctype='x-akey' equiv-text=''/>ile" to preserve the underlying translatable content. There is no default value for this argument whereas values should be alphanumerical. 
 
 Libraries used:
 System.Xml;
@@ -300,7 +302,7 @@ Methods:
 
 Constructors:
 * Empty constructor to set all fields to `null`;
-* Constructor to which `XmlNode` is passed with `<ept>` node.  
+* Constructor to which `XmlNode` is passed with `<it>` node.  
  
  # Place Holder
 
@@ -312,45 +314,61 @@ Thus, `<ph></ph>` as `<bpt></bpt>`, `<ept></ept>` or `<it></it>` nodes, are deli
  
 `{&quot;itemHeader&quot;:&quot;Provide Training to Farmers&quot;,&quot;itemDetail&quot;:&quot;<p><strong>Provide training to 25 million farmers on soil health, nutrient and water stewardship, and productivity best practices by 2030.</strong></p>`
 
-  What is the typical for ph node structure in Xlf file? 
-  1.) Required Attributes:
-      1.1.) id - The id attribute is used in many elements, usually as a unique reference to the original corresponding format for the given element.
-                 Default value is empty sting whereas value should be alpha numeric wphhout spaces.            
-  2.) Optional Attributes:
-     2.1.) ctype - Content Type - The type attribute specifies the content and the type of resource or style of the data of a given element. For example, to define if it is a label, or a menu item in the case of resource-type data, or the style in the case of document-related data.
-                Default value is empty string whereas value should be string name for the attribute like: bold (bold or strong text), font (text with font size, font face, color changes etc. ), italic (italicized text), link (hypertext), underlined (underlined text).
-     2.2.) ts - Tool-specific data - The ts attribute allows you to include short data understood by a specific toolset. 
-                Default value is empty string whereas value should be string name not specified by the standard as it is tool specific. 
-     2.3.) crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
-                Default value is null whereas value should be numerical. 
-     2.4.) assoc - Association - of a <ph> with the text prior or after.
-                Default value is null whereas value should be alphanumerical.
-     2.5.) equiv-test - Indicates the equivalent text to substitute in place of an inline tag. It is useful for inserting whitespace or other content in place of markup to facilitate consistent word counting. 
-                The equiv-text attribute is also useful for ensuring consistent round trip conversion between native resource formats and XLIFF content, for example the resource string "F&ile" converts to the following XLIFF: "F<x id='1' ctype='x-akey' equiv-text=''/>ile" to preserve the underlying translatable content.
-                There is no default value for this argument whereas values should be alphanumerical. 
-  3.) Content which should be native code or zero or more <sub> elements.  
-  
-  Class for modelling should contain:
-  1.) XmlNode xmlPhNode field to store <ph> XmlNode with XmlAttributes;
-  2.) XmlAttributeCollection xmlPhAttributeCollection field to store the collection of attributes of the xmlPhNode;
-  3.) String phId field to store string value of the id; [id value should be always integer in the case of ph tags]
-  4.) String phContent field to store native code contained between <ph><\ph> tags. [Or <sub> elements which we will not model at the time]
-  
-  Class for modelling should permit to:
-  1.) Use Properties:
-       1.1.) GetXmlNode to return the xmlPhNode;
-       1.2.) GetId to return string value of the "id" attribute;
-       1.4.) GetContent to return string value of the content contained between <ph></ph> tags.
-  2.) Use Methods:
-       2.1.) GetAttributesCount() to return the int value that indicates the number of attributes contained in ph XmlNode. Returns -1 if the list of XmlAttributes is null. 
-       2.2.) IsAttributeContained(string attributeName) to return the int value that indicates whether attirbute of a attributeName is contained in the XmnlAttribute list or not. Returns 1 if is, 0 if not and -1 if XmlAttributeList is empty or null. 
-       2.3.) GetXmlAttribute(string attributeName) to return XmlAttribute value for the given attributeName. If there is no attribute of that name in the XmlAttributeList (or the list is empty) method returns null. 
-       2.4.) GetXmlAttributeValue(string attributeName) to return string value of the attribute of the given name. This method works in a same way as GetXmlAttribute(string attributeName) but returns empty string if there is no attribute of a given name.
-  3.) Use Constructors:
-       1.1.) Empty constructor to set all fields to null;
-       1.2.) Constructor to which XmlNode is passed wphh ph node. 
- 		
-  Class for modeling should not permit to:
+The **native code** here has few layers:
+* `{&quot;itemHeader&quot;:&quot;`
+* `&quot;`
+* `&quot;itemDetail&quot;:&quot;`
+* `<p><strong>`
+* `</strong></p>`
+
+A segment in converted XLZ file from this string would look like below:
+
+`<ph equiv-text="{&quot;itemHeader&quot;:" id="3" tilt:type="do-not-translate">{&amp;quot;itemHeader&amp;quot;:</ph><ph equiv-text="&quot;Provide Training to Farmers&quot;,&quot;itemDetail&quot;:&quot;" id="4" tilt:type="do-not-translate">&amp;quot;Provide Training to Farmers&amp;quot;,&amp;quot;itemDetail&amp;quot;:&amp;quot;</ph><bpt id="1">&lt;p&gt;</bpt><bpt id="2">&lt;strong&gt;</bpt>Provide training to 25 million farmers on soil health, nutrient and water stewardship, and productivity best practices by 2030.<ept id="2">&lt;/strong&gt;</ept><ept id="1">&lt;/p&gt;</ept>`
+
+Let's analyze first `<ph></ph>` node here. That is:
+
+`<ph equiv-text="{&quot;itemHeader&quot;:" id="3" tilt:type="do-not-translate">{&amp;quot;itemHeader&amp;quot;:</ph>`
+
+It is easy to spot that the native code `{&quot;itemHeader&quot;:` 
+
+According to the [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm), `<it>` element can contain below listed attributes:
+
+Required Attributes:
+* `id`
+
+Optional Attributes:
+* `ctype`
+* `ts`
+* `crc`
+* `assoc`
+* `equiv-test`
+
+Moreover, `<it>` delimits a sequence of **native code** or `<sub>` elements. Having this said, our class for modelling `<it>` element is structured analogously to meets listed conditions.
+
+Fields:
+* `XmlNode xmlItNode` to store `<it>` `XmlNode` with its `XmlAttributes`;
+* `XmlAttributeCollection xmlItAttributeCollection` to store the collection of attributes of the `xmlItNode`;
+* `string itId` to store string value of the `id`;
+* `string itContent` to store native code contained between `<it><\it>` tags.
+   
+Properties:
+* `XmlNode GetXmlNode` to return the `xmlItNode`;
+* `int GetId` to return integer value of the `id` attribute;
+* `string GetContent` to return string value of the content contained between `<ph></ph>` tags.
+
+Methods:
+* `int GetAttributesCount()` to return `int` value that indicates the number of attributes contained in the `XmlNode`. Returns -1 if the list of `XmlAttributes` is null;
+* `int IsAttributeContained(string attributeName)` to return `int` value that indicates whether attribute of a `attributeName` is contained in the `XmnlAttribute` list or not. Returns 1 if is, 0 if not and -1 if `XmlAttributeList` is empty or null; 
+* `XmlAttribute GetXmlAttribute(string attributeName)` to return `XmlAttribute` value for the given `attributeName`. If there is no attribute of that name in the `XmlAttributeList` (or the list is empty) method returns null; 
+* `string GetXmlAttributeValue(string attributeName)` to return string value of the attribute of the given name. This method works in a same way as `GetXmlAttribute(string attributeName)` but returns empty string if there is no attribute of a given name;
+* `XmlAttribute GetRidAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "rid"`;
+* `XmlAttribute GetCtypeAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "ctype"`;
+* `XmlAttribute GetTsAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "ts"`;
+* `XmlAttribute GetCrcAttribute()` is `GetXmlAttributeValue(string attributeName)` implementation where `attributeName = "crc"`.
+
+Constructors:
+* Empty constructor to set all fields to `null`;
+* Constructor to which `XmlNode` is passed with `<ept>` node.
   
 Notes:
 1. From the Xliff version 1.1. above <bpt><ept> nodes are paired by "rid" attribute, which is used in version 1.0. but this is not required.
