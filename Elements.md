@@ -343,16 +343,16 @@ Optional Attributes:
 * `assoc`
 * `equiv-test`
 
-Moreover, `<it>` delimits a sequence of **native code** or `<sub>` elements. Having this said, our class for modelling `<it>` element is structured analogously to meets listed conditions.
+Moreover, `<ph>` delimits a sequence of **native code** or `<sub>` elements. Having this said, our class for modelling `<ph>` element is structured analogously to meets listed conditions.
 
 Fields:
-* `XmlNode xmlItNode` to store `<it>` `XmlNode` with its `XmlAttributes`;
-* `XmlAttributeCollection xmlItAttributeCollection` to store the collection of attributes of the `xmlItNode`;
-* `string itId` to store string value of the `id`;
-* `string itContent` to store native code contained between `<it><\it>` tags.
+* `XmlNode xmlPhNode` to store `<ph>` `XmlNode` with its `XmlAttributes`;
+* `XmlAttributeCollection xmlPhAttributeCollection` to store the collection of attributes of the `xmlPhNode`;
+* `string phId` to store string value of the `id`;
+* `string phContent` to store native code contained between `<ph><\ph>` tags.
    
 Properties:
-* `XmlNode GetXmlNode` to return the `xmlItNode`;
+* `XmlNode GetXmlNode` to return the `xmlPhNode`;
 * `int GetId` to return integer value of the `id` attribute;
 * `string GetContent` to return string value of the content contained between `<ph></ph>` tags.
 
@@ -368,12 +368,10 @@ Methods:
 
 Constructors:
 * Empty constructor to set all fields to `null`;
-* Constructor to which `XmlNode` is passed with `<ept>` node.
+* Constructor to which `XmlNode` is passed with `<ph>` node.
   
 Notes:
 1. From the Xliff version 1.1. above <bpt><ept> nodes are paired by "rid" attribute, which is used in version 1.0. but this is not required.
-[id value should be always integer in the case of bpt tags]
-2. `<it></it>` nodes have corresponding beginning/ending in XLZ files.
-  - In our case <ph></ph> delimits mostly native code parts of the segments locked by TiLT. Like in the example: 
-   <ph equiv-text="&quot;}" id="1" tilt:type="do-not-translate">&amp;quot;}</ph>
-  - equiv-text attribute is valid from Xliff v.1.2. up. But from some reason TiLT is behaving like the Xliff 1.0. is Xliff 1.2. 
+2. `id` value in case of elements should be always integers.
+3. `<it></it>` nodes have corresponding beginning/ending in XLZ files.
+4. `equiv-text` attribute is valid from Xliff v.1.2. up. But from some reason TiLT is behaving like the Xliff 1.0. is Xliff 1.2. 
