@@ -310,11 +310,7 @@ Constructors:
 
 Thus, `<ph></ph>` as `<bpt></bpt>`, `<ept></ept>` or `<it></it>` nodes, are delimiting sequence of native code which is contained in the file converted to XLZ. But what differs place holder from begin/end paired tag is that it behaves just like isolated tag, but for the native code sequence which has begining and ending in the same place or isn't bounded at all. For example source file is in the XML format and the segment for translation is:
  
-`{&quot;itemHeader&quot;:&quot;Provide Training to Farmers&quot;,&quot;itemDetail&quot;:&quot;<p><strong>Provide training to 25 million farmers on soil health, nutrient and water stewardship, and productivity best practices by 2030.</strong></p>
-
-<p>We’re expanding the ways we share information about the latest advances and technology with farmers.</p>
-
-&quot;}`
+`{&quot;itemHeader&quot;:&quot;Provide Training to Farmers&quot;,&quot;itemDetail&quot;:&quot;<p><strong>Provide training to 25 million farmers on soil health, nutrient and water stewardship, and productivity best practices by 2030.</strong></p>`
 
   What is the typical for ph node structure in Xlf file? 
   1.) Required Attributes:
