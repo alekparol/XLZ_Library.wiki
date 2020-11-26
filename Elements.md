@@ -304,16 +304,18 @@ Constructors:
  
  # Place Holder
 
-/ This class intended use is to model structure of the <ph></ph> elements of the source/target node. ph as we can read from Xliff documentation stands for "place holder". 
+**Ph** class was created to model a structure of the `<ph></ph>` elements. This name, as we can read from Xliff [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm) stands for "place holder". More information from documentation:
+
+> "The <ph> element is used to delimit a sequence of native stand-alone codes in the segment."
+
+Thus, `<ph></ph>` as `<bpt></bpt>`, `<ept></ept>` or `<it></it>` nodes, are delimiting sequence of native code which is contained in the file converted to XLZ. But what differs place holder from begin/end paired tag is that it behaves just like isolated tag, but for the native code sequence which has begining and ending in the same place or isn't bounded at all. For example source file is in the XML format and the segment for translation is:
  
-  Documentation Description:
-  The <ph> element is used to delimit a sequence of native stand-alone codes in the segment.
- 
-  Notes:
-  - In our case <ph></ph> delimits mostly native code parts of the segments locked by TiLT. Like in the example: 
-   <ph equiv-text="&quot;}" id="1" tilt:type="do-not-translate">&amp;quot;}</ph>
-  - equiv-text attribute is valid from Xliff v.1.2. up. But from some reason TiLT is behaving like the Xliff 1.0. is Xliff 1.2. 
-   
+`{&quot;itemHeader&quot;:&quot;Provide Training to Farmers&quot;,&quot;itemDetail&quot;:&quot;<p><strong>Provide training to 25 million farmers on soil health, nutrient and water stewardship, and productivity best practices by 2030.</strong></p>
+
+<p>We’re expanding the ways we share information about the latest advances and technology with farmers.</p>
+
+&quot;}`
+
   What is the typical for ph node structure in Xlf file? 
   1.) Required Attributes:
       1.1.) id - The id attribute is used in many elements, usually as a unique reference to the original corresponding format for the given element.
@@ -358,3 +360,6 @@ Notes:
 1. From the Xliff version 1.1. above <bpt><ept> nodes are paired by "rid" attribute, which is used in version 1.0. but this is not required.
 [id value should be always integer in the case of bpt tags]
 2. `<it></it>` nodes have corresponding beginning/ending in XLZ files.
+  - In our case <ph></ph> delimits mostly native code parts of the segments locked by TiLT. Like in the example: 
+   <ph equiv-text="&quot;}" id="1" tilt:type="do-not-translate">&amp;quot;}</ph>
+  - equiv-text attribute is valid from Xliff v.1.2. up. But from some reason TiLT is behaving like the Xliff 1.0. is Xliff 1.2. 
