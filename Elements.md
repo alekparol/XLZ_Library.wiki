@@ -8,6 +8,18 @@
   
 Those definitions are taken from [Stack Overflow](https://stackoverflow.com/questions/3434202/what-is-the-difference-between-native-code-machine-code-and-assembly-code). If you find more suitable one, please change it. 
 
+Attributes
+
+* id - The id attribute is used in many elements, usually as a unique reference to the original corresponding format for the given element.
+                 Default value is empty string whereas value should be alpha numeric without spaces. 
+* rid - Reference Identifier - The rid attribute is used to link different elements that are related. For example, a reference to its definition, or paragraphs belonging to the same group, etc.
+                Default value is empty string whereas value should be alpha numeric without spaces. 
+* ctype - Content Type - The type attribute specifies the content and the type of resource or style of the data of a given element. For example, to define if it is a label, or a menu item in the case of resource-type data, or the style in the case of document-related data.
+                Default value is empty string whereas value should be string name for the attribute like: bold (bold or strong text), font (text with font size, font face, color changes etc. ), italic (italicized text), link (hypertext), underlined (underlined text).
+* ts - Tool-Specific Data - The ts attribute allows you to include short data understood by a specific toolset. 
+                Default value is empty string whereas value should be string name not specified by the standard as it is tool specific. 
+* crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
+
 # Introduction
 
 On this page, we will focus on specific group of Xliff elements. Those elements are Xliff nodes denoted by:
@@ -110,19 +122,7 @@ By using `<bpt>` nodes we can delimit all **native code** occurances on the lowe
 According to the [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm), `<bpt>` element can contain below listed attributes:
 
 1. Required Attributes:
-* id - The id attribute is used in many elements, usually as a unique reference to the original corresponding format for the given element.
-                 Default value is empty string whereas value should be alpha numeric without spaces. 
-2. Optional Attributes:
-* rid - Reference identifier - The rid attribute is used to link different elements that are related. For example, a reference to its definition, or paragraphs belonging to the same group, etc.
-                Default value is empty string whereas value should be alpha numeric without spaces. 
-* ctype - Content Type - The type attribute specifies the content and the type of resource or style of the data of a given element. For example, to define if it is a label, or a menu item in the case of resource-type data, or the style in the case of document-related data.
-                Default value is empty string whereas value should be string name for the attribute like: bold (bold or strong text), font (text with font size, font face, color changes etc. ), italic (italicized text), link (hypertext), underlined (underlined text).
-* ts - Tool-specific data - The ts attribute allows you to include short data understood by a specific toolset. 
-                Default value is empty string whereas value should be string name not specified by the standard as it is tool specific. 
-* crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
 
-  Notes:
-  From the Xliff version 1.1. above <bpt><ept> nodes are paired by "rid" attribute, which is used in version 1.0. but this is not required.
  
   What is the typical for bpt node structure in Xlf file? 
   1.) Required Attributes:
@@ -318,5 +318,6 @@ According to the [documentation](https://www.oasis-open.org/committees/xliff/doc
  		
   Class for modeling should not permit to:
   
- 
- /
+Notes:
+1. From the Xliff version 1.1. above <bpt><ept> nodes are paired by "rid" attribute, which is used in version 1.0. but this is not required.
+
