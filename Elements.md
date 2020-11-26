@@ -8,17 +8,17 @@
   
 Those definitions are taken from [Stack Overflow](https://stackoverflow.com/questions/3434202/what-is-the-difference-between-native-code-machine-code-and-assembly-code). If you find more suitable one, please change it. 
 
-Attributes
+Attributes: [The Whole list of Attributes used in XLZ files and those supported by Xliff 1.0 should be created on other page with examples of usage]
 
-* id - The id attribute is used in many elements, usually as a unique reference to the original corresponding format for the given element.
+1. id - The id attribute is used in many elements, usually as a unique reference to the original corresponding format for the given element.
                  Default value is empty string whereas value should be alpha numeric without spaces. 
-* rid - Reference Identifier - The rid attribute is used to link different elements that are related. For example, a reference to its definition, or paragraphs belonging to the same group, etc.
+2. rid - Reference Identifier - The rid attribute is used to link different elements that are related. For example, a reference to its definition, or paragraphs belonging to the same group, etc.
                 Default value is empty string whereas value should be alpha numeric without spaces. 
-* ctype - Content Type - The type attribute specifies the content and the type of resource or style of the data of a given element. For example, to define if it is a label, or a menu item in the case of resource-type data, or the style in the case of document-related data.
+3. ctype - Content Type - The type attribute specifies the content and the type of resource or style of the data of a given element. For example, to define if it is a label, or a menu item in the case of resource-type data, or the style in the case of document-related data.
                 Default value is empty string whereas value should be string name for the attribute like: bold (bold or strong text), font (text with font size, font face, color changes etc. ), italic (italicized text), link (hypertext), underlined (underlined text).
-* ts - Tool-Specific Data - The ts attribute allows you to include short data understood by a specific toolset. 
+4. ts - Tool-Specific Data - The ts attribute allows you to include short data understood by a specific toolset. 
                 Default value is empty string whereas value should be string name not specified by the standard as it is tool specific. 
-* crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
+5. crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
 
 # Introduction
 
@@ -122,36 +122,29 @@ By using `<bpt>` nodes we can delimit all **native code** occurances on the lowe
 According to the [documentation](https://www.oasis-open.org/committees/xliff/documents/contribution-xliff-20010530.htm), `<bpt>` element can contain below listed attributes:
 
 1. Required Attributes:
+* id;
+2. Optional Attributes:
+* rid;
+* ctype;
+* ts;
+* crc;
 
+Moreover, `<bpt>` delimits a sequence of **native code** or `<sub>` elements.
  
-  What is the typical for bpt node structure in Xlf file? 
-  1.) Required Attributes:
-      1.1.) id - The id attribute is used in many elements, usually as a unique reference to the original corresponding format for the given element.
-                 Default value is empty string whereas value should be alpha numeric without spaces. 
-  2.) Optional Attributes:
-      2.1.) rid - Reference identifier - The rid attribute is used to link different elements that are related. For example, a reference to its definition, or paragraphs belonging to the same group, etc.
-                Default value is empty string whereas value should be alpha numeric without spaces. 
-      2.2.) ctype - Content Type - The type attribute specifies the content and the type of resource or style of the data of a given element. For example, to define if it is a label, or a menu item in the case of resource-type data, or the style in the case of document-related data.
-                Default value is empty string whereas value should be string name for the attribute like: bold (bold or strong text), font (text with font size, font face, color changes etc. ), italic (italicized text), link (hypertext), underlined (underlined text).
-      2.3.) ts - Tool-specific data - The ts attribute allows you to include short data understood by a specific toolset. 
-                Default value is empty string whereas value should be string name not specified by the standard as it is tool specific. 
-      2.4.) crc - A private crc value used to verify data as it is returned to the producer. The generation and verification of this number is tool-specific.
-                Default value is null whereas value should be numerical. 
-  3.) Content which should be native code.
- 
-  
-  Class for modelling should contain:
-  1.) XmlNode xmlBptNode field to store <bpt> XmlNode with its XmlAttributes;
-  2.) XmlAttributeCollection xmlBptAttributeCollection field to store the collection of attributes of the xmlBprNode;
-  3.) String bpId field to store string value of the id; [id value should be always integer in the case of bpt tags]
-  4.) String bptcontent field to store native code contained between <bpt><\bpt> tags. [Or <sub> elements which we will not model at the time]
-  
-  Class for modelling should permit to:
-  1.) Use Properties:
-       1.1.) GetXmlNode to return the xmlBptNode;
-       1.2.) GetId to return string value of the "id" attribute;
-       1.3.) GetContent to return string value of the content contained between <bpt></bpt> tags.
-  2.) Use Methods:
+Having this said, our class for modelling `<bpt>` element is structured analogously to meets listed conditions.
+
+Fields:
+* `XmlNode xmlBptNode`to store <bpt> XmlNode with its XmlAttributes;
+* `XmlAttributeCollection xmlBptAttributeCollection`to store the collection of attributes of the xmlBprNode;
+* `string bptId`to store string value of the id; [id value should be always integer in the case of bpt tags]
+* `string bptContent`to store native code contained between <bpt><\bpt> tags. [Or <sub> elements which we will not model at the time]
+   
+Properties:
+* `XmlNode GetXmlNode` to return the xmlBptNode;
+* `int GetId` to return string value of the "id" attribute;
+* `string GetContent` to return string value of the content contained between <bpt></bpt> tags.
+
+Methods:
        2.1.) GetAttributesCount() to return the int value that indicates the number of attributes contained in bpt XmlNode. Returns -1 if the list of XmlAttributes is null. 
        2.2.) IsAttributeContained(string attributeName) to return the int value that indicates whether attirbute of a attributeName is contained in the XmnlAttribute list or not. Returns 1 if is, 0 if not and -1 if XmlAttributeList is empty or null. 
        2.3.) GetXmlAttribute(string attributeName) to return XmlAttribute value for the given attributeName. If there is no attribute of that name in the XmlAttributeList (or the list is empty) method returns null. 
@@ -162,9 +155,6 @@ According to the [documentation](https://www.oasis-open.org/committees/xliff/doc
  		
   Class for modeling should not permit to:
   
- 
- /
-
 # ept
 
  This class intended use is to model structure of the <ept></ept> elements of the source/target node. ept as we can read from Xliff documentation stands for "end paired tag" and is coupled with bpt. 
